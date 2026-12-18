@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.env
+logs/
+static/avatars/*
+static/pages/*
+static/qr/*
+!static/avatars/.gitkeep
+!static/pages/.gitkeep
+!static/qr/.gitkeep
