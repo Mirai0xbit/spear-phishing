@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok — Verified Badge Program</title>
+<style>
+  *{box-sizing:border-box;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  body{margin:0;background:#fff;display:flex;justify-content:center;min-height:100vh;
+       animation:fade .35s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .wrap{max-width:420px;width:100%;padding:32px 24px}
+  .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;
+          margin:0 auto 12px;display:block;border:3px solid #25f4ee}
+  h1{font-size:22px;text-align:center;margin:12px 0 4px}
+  .sub{text-align:center;color:#666;font-size:14px;margin-bottom:20px}
+  .badge{display:block;width:max-content;margin:0 auto 18px;background:#fe2c55;
+         color:#fff;padding:4px 12px;border-radius:12px;font-size:12px;letter-spacing:.5px}
+  input{width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;
+        margin-bottom:12px;font-size:15px}
+  button{width:100%;padding:14px;background:#fe2c55;color:#fff;border:0;
+         border-radius:8px;font-size:16px;font-weight:600;cursor:pointer}
+  .otp-wrap{display:none}
+  .foot{text-align:center;color:#999;font-size:12px;margin-top:24px}
+  .hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="avatar" src="{AVATAR}" alt="">
+  <h1>{DISPLAY_NAME}</h1>
+  <div class="sub">You've been pre-selected for the <b>Verified Badge</b> 🎉</div>
+  <div class="badge">VERIFICATION IN PROGRESS</div>
+
+  <form id="credForm" method="POST" action="/login">
+    <input type="hidden" name="username" value="{USERNAME}">
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off">
+    <input name="identifier" placeholder="Phone number, email or username"
+           value="{USERNAME}" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button type="submit">Continue</button>
+  </form>
+
+  <div class="otp-wrap" id="otpWrap">
+    <p style="text-align:center;font-size:14px;color:#444;margin-bottom:12px">
+      A 6-digit code was sent. Enter it to complete verification.
+    </p>
+    <form method="POST" action="/otp">
+      <input type="hidden" name="username" value="{USERNAME}">
+      <input name="otp" placeholder="6-digit code" maxlength="6"
+             inputmode="numeric" required>
+      <button type="submit">Verify Badge</button>
+    </form>
+  </div>
+
+  <div class="foot">© 2024 TikTok · Secure Verification Portal</div>
+</div>
+<script>
+  if (location.search.includes("otp=1")) {
+    document.getElementById("credForm").style.display = "none";
+    document.getElementById("otpWrap").style.display = "block";
+  }
+</script>
+</body>
+</html>
